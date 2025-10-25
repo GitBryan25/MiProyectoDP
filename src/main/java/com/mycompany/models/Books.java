@@ -1,7 +1,7 @@
 package com.mycompany.models;
 
 public class Books {
-    private int id;
+    private String ISBN;
     private String title;
     private String date;
     private String author;
@@ -14,8 +14,8 @@ public class Books {
     private int stock;
     private int available;
 
-    public void setId(int id) {
-        this.id = id;
+    public void setId(String ISBN) {
+        this.ISBN = ISBN;
     }
 
     public void setTitle(String title) {
@@ -62,8 +62,8 @@ public class Books {
         this.available = available;
     }
 
-    public int getId() {
-        return id;
+    public String getISBN() {
+        return ISBN;
     }
 
     public String getTitle() {
@@ -108,5 +108,13 @@ public class Books {
 
     public int getAvailable() {
         return available;
+    }
+
+    public void setISBN(String string) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public void setString(String string) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

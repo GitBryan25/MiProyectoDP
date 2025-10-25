@@ -9,4 +9,8 @@ public interface DAOBooks {
     public void eliminar(int bookId) throws Exception;
     public List<Books> listar(String title) throws Exception;
     public Books getBookById(int bookId) throws Exception;
+
+    public Books getBookById(String bookISBN);
+
+    public Books getBookByISBN(String bookISBN);
 }

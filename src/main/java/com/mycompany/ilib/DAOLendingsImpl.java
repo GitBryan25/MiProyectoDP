@@ -35,7 +35,7 @@ public class DAOLendingsImpl extends Database implements DAOLendings {
             this.Conectar();
             PreparedStatement st = this.conexion.prepareStatement("UPDATE lendings SET user_id = ?, book_id = ?, date_out = ?, date_return = ? WHERE id = ?");
             st.setInt(1, lending.getUser_id());
-            st.setInt(2, lending.getBook_id());
+            st.setString(2, lending.getBook_iSBN());
             st.setString(3, lending.getDate_out());
             st.setString(4, lending.getDate_return());
             st.setInt(5, lending.getId());
@@ -56,14 +56,14 @@ public class DAOLendingsImpl extends Database implements DAOLendings {
             this.Conectar();
             PreparedStatement st = this.conexion.prepareStatement("SELECT * FROM lendings WHERE user_id = ? AND book_id = ? AND date_return IS NULL ORDER BY id DESC LIMIT 1");
             st.setInt(1, user.getId());
-            st.setInt(2, book.getId());
+            st.setString(2, book.getISBN());
             
             ResultSet rs = st.executeQuery();
             while (rs.next()) {
                 lending = new Lendings();
                 lending.setId(rs.getInt("id"));
                 lending.setUser_id(rs.getInt("user_id"));
-                lending.setBook_id(rs.getInt("book_id"));
+                lending.setBook_ISBN(rs.getString("book_ISBN"));
                 lending.setDate_out(rs.getString("date_out"));
                 lending.setDate_return(rs.getString("date_return"));
             }
@@ -92,7 +92,7 @@ public class DAOLendingsImpl extends Database implements DAOLendings {
                 Lendings lending = new Lendings();
                 lending.setId(rs.getInt("id"));
                 lending.setUser_id(rs.getInt("user_id"));
-                lending.setBook_id(rs.getInt("book_id"));
+                lending.setBook_iSBN(rs.getString("book_ISBN"));
                 lending.setDate_out(rs.getString("date_out"));
                 lending.setDate_return(rs.getString("date_return"));
                 lista.add(lending);

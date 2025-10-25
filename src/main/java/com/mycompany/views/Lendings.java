@@ -54,15 +54,26 @@ public class Lendings extends javax.swing.JPanel {
         folioLbl.setText("Folio Usuario");
 
         folioTxt.setToolTipText("");
+        folioTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                folioTxtActionPerformed(evt);
+            }
+        });
 
-        libroIdLbl.setText("Libro ID");
+        libroIdLbl.setText("Libro ISBN");
+
+        libroIdTxt.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                libroIdTxtActionPerformed(evt);
+            }
+        });
 
         button.setBackground(new java.awt.Color(18, 90, 173));
         button.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         button.setForeground(new java.awt.Color(255, 255, 255));
         button.setText("Prestar");
         button.setBorderPainted(false);
-        button.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        button.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         button.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 buttonActionPerformed(evt);
@@ -76,7 +87,8 @@ public class Lendings extends javax.swing.JPanel {
         bgLayout.setHorizontalGroup(
             bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(bgLayout.createSequentialGroup()
-                .addGap(450, 450, 450)
+                .addComponent(image, javax.swing.GroupLayout.PREFERRED_SIZE, 441, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(9, 9, 9)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addGroup(bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -90,9 +102,6 @@ public class Lendings extends javax.swing.JPanel {
                     .addComponent(libroIdTxt)
                     .addComponent(button, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(20, 20, 20))
-            .addGroup(bgLayout.createSequentialGroup()
-                .addComponent(image, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                .addGap(193, 193, 193))
         );
         bgLayout.setVerticalGroup(
             bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -129,18 +138,18 @@ public class Lendings extends javax.swing.JPanel {
 
     private void buttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonActionPerformed
         String folio = folioTxt.getText();
-        String bookId = libroIdTxt.getText();
+        String bookISBN = libroIdTxt.getText();
 
         // Validaciones para los campos
-        if (folio.isEmpty() || bookId.isEmpty()) {
+        if (folio.isEmpty() || bookISBN.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Debe llenar todos los campos. \n", "AVISO", javax.swing.JOptionPane.ERROR_MESSAGE);
             folioTxt.requestFocus();
             return;
-        } else if (!Utils.isNumeric(folio) || !Utils.isNumeric(bookId)) {
+        } else if (!Utils.isNumeric(folio) || !Utils.isNumeric(bookISBN)) {
             javax.swing.JOptionPane.showMessageDialog(this, "Los campos Folio y el ID del libro deben ser números enteros. \n", "AVISO", javax.swing.JOptionPane.ERROR_MESSAGE);
             folioTxt.requestFocus();
             return;
-        } else if (Integer.parseInt(folio) <= 0 || Integer.parseInt(bookId) <= 0) {
+        } else if (Integer.parseInt(folio) <= 0 || Integer.parseInt(bookISBN) <= 0) {
             javax.swing.JOptionPane.showMessageDialog(this, "Los campos Folio y el ID del libro deben ser mayor que 0. \n", "AVISO", javax.swing.JOptionPane.ERROR_MESSAGE);
             folioTxt.requestFocus();
             return;
@@ -160,7 +169,7 @@ public class Lendings extends javax.swing.JPanel {
             DAOBooks daoBooks = new DAOBooksImpl();
             
             // Validamos existencia del libro
-            com.mycompany.models.Books currentBook = daoBooks.getBookById(Integer.parseInt(bookId));
+            com.mycompany.models.Books currentBook = daoBooks.getBookById(Integer.parseInt(bookISBN));
             if (currentBook == null){
                 javax.swing.JOptionPane.showMessageDialog(this, "No se encontró ningún libro con ese ID. \n", "AVISO", javax.swing.JOptionPane.ERROR_MESSAGE);
                 libroIdTxt.requestFocus();
@@ -185,7 +194,7 @@ public class Lendings extends javax.swing.JPanel {
 
             // Todo OK: Prestamos libro.
             com.mycompany.models.Lendings lending = new com.mycompany.models.Lendings();
-            lending.setBook_id(currentBook.getId());
+            lending.setBook_ISBN(currentBook.getISBN());
             lending.setUser_id(currentUser.getId());
             lending.setDate_out(Utils.getFechaActual());
             daoLendings.registrar(lending);
@@ -194,7 +203,7 @@ public class Lendings extends javax.swing.JPanel {
             currentBook.setAvailable(currentBook.getAvailable() - 1);
             daoBooks.modificar(currentBook);
             
-            javax.swing.JOptionPane.showMessageDialog(this, "Libro ID: " + currentBook.getId() + " prestado exitosamente a " + currentUser.getName() + ".\n", "AVISO", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, "Libro ID: " + currentBook.getISBN() + " prestado exitosamente a " + currentUser.getName() + ".\n", "AVISO", javax.swing.JOptionPane.INFORMATION_MESSAGE);
             folioTxt.setText("");
             libroIdTxt.setText("");
         } catch (Exception e) {
@@ -202,6 +211,14 @@ public class Lendings extends javax.swing.JPanel {
             System.out.println(e.getMessage());
         }
     }//GEN-LAST:event_buttonActionPerformed
+
+    private void libroIdTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_libroIdTxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_libroIdTxtActionPerformed
+
+    private void folioTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_folioTxtActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_folioTxtActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel bg;

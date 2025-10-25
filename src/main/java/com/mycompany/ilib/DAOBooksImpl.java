@@ -51,7 +51,7 @@ public class DAOBooksImpl extends Database implements DAOBooks {
             st.setString(9, book.getEjemplares());
             st.setInt(10, book.getStock());
             st.setInt(11, book.getAvailable());
-            st.setInt(12, book.getId());
+            st.setString(12, book.getISBN());
             st.executeUpdate();
             st.close();
         } catch(Exception e) {
@@ -62,11 +62,11 @@ public class DAOBooksImpl extends Database implements DAOBooks {
     }
 
     @Override
-    public void eliminar(int bookId) throws Exception {
+    public void eliminar(int bookISBN) throws Exception {
         try {
             this.Conectar();
             PreparedStatement st = this.conexion.prepareStatement("DELETE FROM books WHERE id = ?;");
-            st.setInt(1, bookId);
+            st.setInt(1, bookISBN);
             st.executeUpdate();
             st.close();
         } catch(Exception e) {
@@ -88,7 +88,7 @@ public class DAOBooksImpl extends Database implements DAOBooks {
             ResultSet rs = st.executeQuery();
             while(rs.next()) {
                 Books book = new Books();
-                book.setId(rs.getInt("id"));
+                book.setISBN(rs.getString("isbn"));
                 book.setTitle(rs.getString("title"));
                 book.setDate(rs.getString("date"));
                 book.setAuthor(rs.getString("author"));
@@ -112,19 +112,18 @@ public class DAOBooksImpl extends Database implements DAOBooks {
         return lista;
     }
 
-    @Override
-    public Books getBookById(int bookId) throws Exception {
+    public Books getBookByISBN(int bookISBN) throws Exception {
         Books book = null;
         
         try {
             this.Conectar();
             PreparedStatement st = this.conexion.prepareStatement("SELECT * FROM books WHERE id = ? LIMIT 1;");
-            st.setInt(1, bookId);
+            st.setInt(1, bookISBN);
             
             ResultSet rs = st.executeQuery();
             while(rs.next()) {
                 book = new Books();
-                book.setId(rs.getInt("id"));
+                book.setISBN(rs.getString("isbn"));
                 book.setTitle(rs.getString("title"));
                 book.setDate(rs.getString("date"));
                 book.setAuthor(rs.getString("author"));
@@ -146,4 +145,19 @@ public class DAOBooksImpl extends Database implements DAOBooks {
         }
         return book;
     }   
+
+    @Override
+    public Books getBookById(int bookId) throws Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public Books getBookById(String bookISBN) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public Books getBookByISBN(String bookISBN) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

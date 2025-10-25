@@ -325,7 +325,7 @@ public class UpBooks extends javax.swing.JPanel {
         book.setAvailable(Integer.parseInt(disp));
 
         try {
-            DAOBooks dao = new DAOBooksImpl();
+            DAOBooks dao = new DAOBooksImpl() {};
 
             if (!isEdition) {
                 dao.registrar(book);
